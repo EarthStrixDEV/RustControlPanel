@@ -578,10 +578,21 @@ impl Page {
         let audio = match audio {
             Ok(audio) => audio,
             Err(reason) => {
-                let text = format!("Not available. {reason}");
+                // 0x80070490 (element not found): Windows has no default playback device,
+                // e.g. the headphones disconnected and the speakers are disabled.
+                let no_device = reason.contains("80070490");
+                let text = if no_device {
+                    "No output device connected".to_string()
+                } else {
+                    format!("Not available. {reason}")
+                };
                 let mut retry = false;
                 tile(ui, icons::SPEAKER_X, color, "Volume", &text, |_| {}, |ui| {
-                    if button(ui, "Open volume mixer").clicked() {
+                    if no_device {
+                        if button(ui, "Sound devices").clicked() {
+                            sys::open("mmsys.cpl");
+                        }
+                    } else if button(ui, "Open volume mixer").clicked() {
                         sys::open("sndvol.exe");
                     }
                     retry = button(ui, "Try again").clicked();
