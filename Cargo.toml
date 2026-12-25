@@ -1,0 +1,19 @@
+[package]
+name = "rust-control-panel"
+version = "0.1.0"
+edition = "2024"
+
+[[bin]]
+name = "RustControlPanel"
+path = "src/main.rs"
+
+[dependencies]
+eframe = "0.38.1"
+egui-phosphor = "0.15.0"
+image = { version = "0.25.10", default-features = false, features = ["png"] }
+winreg = "0.56"
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+strip = true

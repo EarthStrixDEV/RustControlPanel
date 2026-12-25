@@ -1,0 +1,5 @@
+/target
+/dist
+/shots
+# machine-specific build output path
+/.cargo/config.toml
